@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyCleaners Bomet</title>
+<meta name="description" content="EasyCleaners Bomet: sofa, carpet, mattress, house and office cleaning, fumigation and laundry with free pickup and delivery in Bomet, Kericho and nearby. Call or WhatsApp 0720 853498.">
+<meta property="og:title" content="EasyCleaners Bomet | Clean Spaces, Healthier Living">
+<meta property="og:description" content="Sofa, carpet, house and office cleaning, fumigation and laundry in Bomet. WhatsApp 0720 853498.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:image" content="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"EasyCleaners Bomet","telephone":"+254720853498","address":{"@type":"PostalAddress","streetAddress":"Meja, along Kaplong–Narok highway","addressLocality":"Bomet","addressCountry":"KE"},"openingHours":"Mo-Sa 08:00-21:00","areaServed":["Bomet","Kericho"],"sameAs":["https://www.tiktok.com/@easycleanersbomet","https://www.facebook.com/p/EasyCleaners-Bomet-100068044267028/"]}
+</script>
+<style>
+/* VOICE: friendly, confident local service; short sentences, Kenyan context.
+   IDEA: the company's own banner and van livery: navy field, yellow stripe, white suds.
+   PICTURE: a freshly cleaned sofa on a navy stage with foam bubbles and a spray wand.
+   COLOUR and TYPE: brand navy dominant, royal blue support, logo yellow accent; Baloo 2 like the logo lettering, Nunito Sans body.
+   LAYOUT: full-width navy hero, white service grid, yellow quote band, navy footer. */
+:root{color-scheme:light dark;
+--navy:#0a2463;--blue:#1d5fd1;--yel:#ffcf1f;
+--bg:light-dark(#ffffff,#08132e);--soft:light-dark(#eef3fc,#0f1f45);
+--ink:light-dark(#0c1a3a,#e9eefb);--mute:light-dark(#46557a,#a9b6d6);--line:light-dark(#d5def0,#22346a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:12px}
+h3{font-size:22px;font-weight:600}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);max-width:60ch;margin:0 0 32px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+.wa{background:#25d366;color:#05301a}
+.wa:hover{background:#1fbf5b}
+.ghost{border-color:currentColor}
+.yel{background:var(--yel);color:var(--navy)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border-bottom:4px solid var(--yel)}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Baloo 2";font-weight:800;font-size:22px;line-height:1}
+.brand small{display:block;font:600 13px "Nunito Sans";color:var(--yel)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-weight:700;opacity:.9}
+.links a:hover{opacity:1;color:var(--yel)}
+@media(max-width:900px){.links{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,76px);font-weight:800}
+.hero h1 span{color:var(--yel)}
+.hero p{font-size:19px;color:#d4def7;max-width:46ch;margin:18px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:15px}
+.facts b{color:var(--yel)}
+.scene{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{max-width:520px;margin:0 auto}}
+
+/* services */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--soft);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+.ico svg{width:28px;height:28px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card.hi{background:var(--yel);color:var(--navy)}
+.card.hi p{color:#2d3a63}
+.card.hi .ico{background:var(--navy)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s;padding:0;list-style:none}
+.steps li{border-top:4px solid var(--yel);padding-top:16px}
+.steps li::before{counter-increment:s;content:counter(s);font:800 40px "Baloo 2";color:var(--blue);display:block;line-height:1}
+.steps p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+
+/* quote */
+.quote{background:var(--yel);color:var(--navy)}
+.quote .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.quote .lead{color:#2d3a63}
+form{background:#fff;color:#0c1a3a;border-radius:20px;padding:24px;display:grid;gap:14px;box-shadow:0 14px 0 var(--navy)}
+label{font-weight:700;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Nunito Sans",sans-serif;padding:12px 14px;border:2px solid #cbd5ea;border-radius:12px;background:#fff;color:#0c1a3a;width:100%}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.quote .wrap{grid-template-columns:1fr}}
+@media(max-width:460px){.row{grid-template-columns:1fr}}
+.note{font-size:14px;color:#46557a;margin:0}
+
+/* info */
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.info .card{background:var(--soft)}
+.info .big{font:800 26px "Baloo 2";color:var(--blue);white-space:nowrap}
+@media(max-width:820px){.info{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td{padding:5px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap}
+.areas{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:4px 0 0;list-style:none}
+.areas li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px}
+
+/* social */
+.social{background:var(--soft)}
+.soc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.stat{display:flex;gap:32px;margin:8px 0 24px}
+.stat b{display:block;font:800 40px "Baloo 2";color:var(--blue);line-height:1}
+.stat span{color:var(--mute);font-size:15px}
+.tt{background:var(--bg);border-radius:18px;padding:12px;min-height:200px;display:grid;place-items:center}
+@media(max-width:760px){.soc{grid-template-columns:1fr}}
+
+footer{background:var(--navy);color:#cfd9f3;padding:40px max(5vw,16px) 90px;border-top:6px solid var(--yel)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer a{color:#fff}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.float svg{width:32px;height:32px}
+.bub{animation:rise 6s ease-in-out infinite}
+.bub:nth-child(2n){animation-delay:-2s}.bub:nth-child(3n){animation-delay:-4s}
+@keyframes rise{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none}html{scroll-behavior:auto}}
+
+/* logo */
+.pill{background:#fff;border-radius:14px;padding:4px 10px;line-height:0}
+.pill img{height:44px;width:auto}
+footer .pill img{height:70px}
+.stage{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.badge{width:92%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;
+ box-shadow:0 0 0 10px var(--yel),0 0 0 22px #12317f,0 30px 60px rgba(0,0,0,.35);animation:pop .9s cubic-bezier(.3,1.6,.5,1) both}
+.lg{position:relative;width:86%;animation:float 6s ease-in-out 1s infinite}
+.lg img{display:block;width:100%;height:auto}
+.shine{position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 48%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0;
+ -webkit-mask:url(logo.png) center/100% 100% no-repeat;mask:url(logo.png) center/100% 100% no-repeat;animation:sweep 5s ease-in-out 1s infinite}
+.star{position:absolute;fill:#1d5fd1;transform:translate(-50%,-50%);animation:twinkle 2.4s ease-in-out infinite}
+.s1{left:69.3%;top:8.6%;width:9%;animation-delay:.9s}
+.s2{left:76%;top:20%;width:6%;animation-delay:1.6s}
+.s3{left:88%;top:4%;width:4%;fill:#ffcf1f;animation-delay:2.2s}
+.drop{position:absolute;left:4%;top:56%;width:3.2%;aspect-ratio:1;border-radius:50% 0 50% 50%;background:#2f8ef0;opacity:0;
+ transform:rotate(var(--a)) translateX(0);animation:spray 2.8s ease-out calc(1.2s + var(--dl,0s)) infinite}
+.stage{container-type:inline-size}
+.bubble{position:absolute;z-index:2;left:var(--x);top:96%;width:var(--s);height:var(--s);border-radius:50%;pointer-events:none;opacity:0;
+ background:radial-gradient(circle at 32% 28%,#fff 0 14%,rgba(120,175,255,.28) 42%,rgba(29,95,209,.22) 78%,rgba(29,95,209,.45) 100%);
+ box-shadow:inset -3px -4px 8px rgba(29,95,209,.35),inset 2px 2px 4px rgba(255,255,255,.9),0 3px 8px rgba(10,36,99,.18);border:1.5px solid rgba(29,95,209,.5);
+ animation:rise var(--t) linear var(--d) infinite}
+@keyframes pop{from{transform:scale(.5) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes sweep{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
+@keyframes twinkle{0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0)}50%{transform:translate(-50%,-50%) scale(.55) rotate(45deg);opacity:.6}}
+@keyframes spray{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(320%) scale(1)}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0) scale(.5)}10%{opacity:.95}50%{transform:translate(var(--dx),-48cqw) scale(1)}90%{opacity:.9}100%{opacity:0;transform:translate(0,-96cqw) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.badge,.lg,.shine,.star,.drop,.bubble{animation:none}.drop{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3Z"/></symbol>
+  <symbol id="ph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.5.6 3.6a1 1 0 0 1-.3 1Z"/></symbol>
+</svg>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand pill" href="#top" aria-label="EasyCleaners Bomet home"><img src="logo.png" alt="EasyCleaners Bomet" width="102" height="51"></a>
+    <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#quote">Get a quote</a><a href="#visit">Hours &amp; location</a></div>
+    <a class="btn wa" href="https://wa.me/254720853498?text=Hello%20EasyCleaners%20Bomet%2C%20I%27d%20like%20to%20book%20a%20cleaning." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>Clean spaces, <span>healthier living.</span></h1>
+      <p>Sofa, carpet, mattress, home and office cleaning, fumigation and laundry, done by a local team in Bomet. We come to you, or we pick up and deliver.</p>
+      <div class="cta">
+        <a class="btn wa" href="https://wa.me/254720853498?text=Hello%20EasyCleaners%20Bomet%2C%20I%27d%20like%20to%20book%20a%20cleaning." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Book on WhatsApp</a>
+        <a class="btn ghost" href="tel:+254720853498"><svg><use href="#ph"/></svg>Call 0720 853498</a>
+      </div>
+      <ul class="facts">
+        <li><b>Free</b> laundry pickup &amp; delivery</li>
+        <li>Mon–Sat, 8am–9pm</li>
+        <li>Pay by M-Pesa</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <div class="badge">
+        <div class="lg">
+          <img src="logo.png" alt="EasyCleaners Bomet logo: Clean Spaces. Healthier Living." width="728" height="362">
+          <span class="shine"></span>
+          <svg class="star s1" viewBox="0 0 20 20"><path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/></svg>
+          <svg class="star s2" viewBox="0 0 20 20"><path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/></svg>
+          <svg class="star s3" viewBox="0 0 20 20"><path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z"/></svg>
+          <span class="drop" style="--a:-150deg"></span><span class="drop" style="--a:-185deg;--dl:.25s"></span><span class="drop" style="--a:-215deg;--dl:.5s"></span>
+        </div>
+      </div>
+      <span class="bubble" style="--x:12%;--s:30px;--t:7s;--d:0s;--dx:-19px"></span>
+      <span class="bubble" style="--x:28%;--s:18px;--t:6s;--d:-2.5s;--dx:-22px"></span>
+      <span class="bubble" style="--x:45%;--s:36px;--t:8.5s;--d:-5s;--dx:14px"></span>
+      <span class="bubble" style="--x:60%;--s:14px;--t:5.5s;--d:-1s;--dx:-12px"></span>
+      <span class="bubble" style="--x:74%;--s:26px;--t:7.5s;--d:-3.8s;--dx:-22px"></span>
+      <span class="bubble" style="--x:86%;--s:20px;--t:6.5s;--d:-6s;--dx:11px"></span>
+      <span class="bubble" style="--x:35%;--s:12px;--t:5s;--d:-4.4s;--dx:-26px"></span>
+      <span class="bubble" style="--x:52%;--s:22px;--t:9s;--d:-7s;--dx:18px"></span>
+      <span class="bubble" style="--x:20%;--s:16px;--t:6s;--d:-0.4s;--dx:-13px"></span>
+      <span class="bubble" style="--x:68%;--s:32px;--t:8s;--d:-2s;--dx:16px"></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>What we clean</h2>
+    <p class="lead">Homes, offices, cars and everything soft in between. Tell us what needs cleaning and we'll quote you on WhatsApp.</p>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band social" id="how" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Booking takes a minute.</p>
+    <ol class="steps">
+      <li><h3>Send us a message</h3><p>WhatsApp or call 0720 853498 with what needs cleaning. A photo helps us quote fast.</p></li>
+      <li><h3>We come to you</h3><p>Our team arrives with the machines and products, or we collect your laundry and duvets for free.</p></li>
+      <li><h3>Pay when it's done</h3><p>Check the results, then pay by M-Pesa to 0720 853498 or in cash.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band quote" id="quote">
+  <div class="wrap">
+    <div>
+      <h2>Get a free quote</h2>
+      <p class="lead">Fill this in and it opens WhatsApp with your message ready to send. Prices depend on the size and condition of the job, so we confirm before we start.</p>
+    </div>
+    <form id="qf" novalidate>
+      <label>What needs cleaning?
+        <select id="q-svc"></select>
+      </label>
+      <div class="row">
+        <label>Your name<input id="q-name" autocomplete="name" placeholder="e.g. Chebet"></label>
+        <label>Area<input id="q-area" placeholder="e.g. Silibwet, Bomet town"></label>
+      </div>
+      <label>Details<textarea id="q-det" placeholder="e.g. 5-seater sofa and one 6×9 carpet, Saturday morning"></textarea></label>
+      <a class="btn wa" id="q-send" href="#" target="_blank" rel="noopener" style="justify-content:center"><svg><use href="#wa"/></svg>Send on WhatsApp</a>
+      <p class="note">Opens WhatsApp to 0720 853498. Nothing is stored on this site.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="visit">
+  <div class="wrap">
+    <h2>Find us</h2>
+    <p class="lead">Based at Meja on the Kaplong–Narok highway, serving Bomet, Kericho and the towns around them.</p>
+    <div class="info">
+      <div class="card"><h3>Opening hours</h3>
+        <table><tbody>
+          <tr><td>Monday – Saturday</td><td>8:00am – 9:00pm</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card"><h3>Call, WhatsApp or M-Pesa</h3>
+        <span class="big">0720 853498</span>
+        <p>Same number for calls, WhatsApp and M-Pesa payments.</p>
+      </div>
+      <div class="card"><h3>Location</h3>
+        <p>Meja, along Kaplong–Narok highway, Bomet</p>
+        <ul class="areas"><li>Bomet town</li><li>Kericho</li><li>Silibwet</li><li>Longisa</li><li>Kaplong</li><li>Sotik</li></ul>
+        <a class="btn ghost" style="margin-top:10px;align-self:start" href="https://www.google.com/maps/search/?api=1&amp;query=EasyCleanersBomet%20Bomet" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band social">
+  <div class="wrap soc">
+    <div>
+      <h2>Watch us work</h2>
+      <p class="lead" style="margin-bottom:8px">See before-and-after videos of sofas, carpets and homes we've cleaned around Bomet.</p>
+      <div class="stat"><div><b>1,780+</b><span>TikTok followers</span></div><div><b>18.8K</b><span>likes</span></div></div>
+      <div class="cta">
+        <a class="btn yel" href="https://www.tiktok.com/@easycleanersbomet" target="_blank" rel="noopener">Follow on TikTok</a>
+        <a class="btn ghost" href="https://www.facebook.com/p/EasyCleaners-Bomet-100068044267028/" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p style="margin-top:22px;color:var(--mute)">Happy with our work? <a href="https://www.google.com/search?q=EasyCleanersBomet" target="_blank" rel="noopener"><b>Leave us a Google review</b></a>. It helps neighbours find us.</p>
+    </div>
+    <div class="tt">
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@easycleanersbomet" data-unique-id="easycleanersbomet" data-embed-type="creator" style="max-width:780px;min-width:288px;margin:0">
+        <section><a target="_blank" rel="noopener" href="https://www.tiktok.com/@easycleanersbomet">@easycleanersbomet on TikTok</a></section>
+      </blockquote>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><span class="pill" style="display:inline-block"><img src="logo.png" alt="EasyCleaners Bomet" width="160" height="80"></span><p style="margin:10px 0 0">Clean spaces, healthier living.</p></div>
+    <div>Meja, along Kaplong–Narok highway, Bomet<br>Mon–Sat 8am–9pm</div>
+    <div><a href="tel:+254720853498">0720 853498</a><br><a href="https://www.tiktok.com/@easycleanersbomet" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/p/EasyCleaners-Bomet-100068044267028/" target="_blank" rel="noopener">Facebook</a></div>
+    <div style="flex-basis:100%;font-size:14px;opacity:.75">© <span id="yr">2026</span> EasyCleaners Bomet</div>
+  </div>
+</footer>
+
+<a class="float" href="https://wa.me/254720853498?text=Hello%20EasyCleaners%20Bomet%2C%20I%27d%20like%20to%20book%20a%20cleaning." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" style="color:#fff"><svg><use href="#wa"/></svg></a>
+
+<script>
+{
+const I={
+ sofa:'<path d="M4 13V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2zM5 18v2M19 18v2"/>',
+ carpet:'<rect x="4" y="3" width="16" height="18" rx="1"/><rect x="8" y="7" width="8" height="10"/>',
+ bed:'<path d="M3 18V7M3 13h18v5M21 18v-3a3 3 0 0 0-3-3h-7v1M7 11a2 2 0 1 0 0-.01"/>',
+ home:'<path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"/>',
+ office:'<rect x="5" y="3" width="14" height="18"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+ build:'<path d="M3 20h18M6 20V10l6-4 6 4v10M10 14h4"/>',
+ car:'<path d="M5 16V12l2-5h10l2 5v4M3 16h18v3H3zM7 12h10"/>',
+ tile:'<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>',
+ bug:'<path d="M9 6a3 3 0 0 1 6 0M8 8h8v6a4 4 0 0 1-8 0zM4 11h4M16 11h4M5 17l3-2M19 17l-3-2M12 8v10"/>',
+ shirt:'<path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a3 3 0 0 1-6 0z"/>',
+ duvet:'<path d="M3 6h18v12H3zM3 10h18M7 14h4"/>'
+};
+const S=[
+ ['sofa','Sofa & couch cleaning','Deep shampoo and extraction for fabric sofas of any size.'],
+ ['carpet','Carpet cleaning','On-site deep cleaning that lifts stains and dust from rugs and carpets.'],
+ ['bed','Mattress cleaning','Removes dust mites, stains and odours for healthier sleep.'],
+ ['home','House cleaning','Regular, deep or move-in / move-out cleaning for your home.'],
+ ['office','Office cleaning','Tidy, hygienic workspaces for shops, offices and institutions.'],
+ ['build','Post-construction cleaning','Dust, paint and cement removal so a new build is ready to use.'],
+ ['car','Car interior & seats','Seats, mats and carpets washed and freshened.'],
+ ['tile','Tile stain removal','Brings dull, stained floor and wall tiles back to life.'],
+ ['bug','Fumigation','Treatment against bedbugs, cockroaches and other pests.'],
+ ['shirt','Laundry','Wash, dry and fold, with free pickup and delivery in Bomet.',1],
+ ['duvet','Duvet washing','Big, heavy duvets and blankets cleaned and returned fresh.',1]
+];
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#ffcf1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+document.getElementById('svc').innerHTML=S.map(s=>`<div class="card${s[3]?' hi':''}"><div class="ico">${svg(s[0])}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+const sel=document.getElementById('q-svc');
+sel.innerHTML=S.map(s=>`<option>${s[1]}</option>`).join('')+'<option>Something else</option>';
+const f=id=>document.getElementById(id).value.trim();
+const send=document.getElementById('q-send');
+const upd=()=>{
+  let m=`Hello EasyCleaners Bomet, I'd like a quote for: ${f('q-svc')}.`;
+  if(f('q-name'))m+=`\nName: ${f('q-name')}`;
+  if(f('q-area'))m+=`\nArea: ${f('q-area')}`;
+  if(f('q-det'))m+=`\nDetails: ${f('q-det')}`;
+  send.href='https://wa.me/254720853498?text='+encodeURIComponent(m);
+};
+document.getElementById('qf').addEventListener('input',upd);
+document.getElementById('qf').addEventListener('submit',e=>e.preventDefault());
+upd();
+document.getElementById('yr').textContent=new Date().getFullYear();
+const t=document.createElement('script');t.src='https://www.tiktok.com/embed.js';t.async=true;document.body.appendChild(t);
+}
+</script>
+</body>
+</html>
