@@ -390,24 +390,28 @@ const V=[
  ['7705368898492714247','car','Car interior cleaning','On TikTok'],
  ['fb:1457974969008128','car','Car seat cleaning','On Facebook'],
  ['7674961643213835528','construction','Post-construction cleaning','On TikTok'],
+ ['7627535948955340039','house','House cleaning','On TikTok'],
+ ['7677107827441257735','tile house','Tile stain removal','On TikTok'],
+ ['7665742876604681479','tile house','Removing stains from tiles','On TikTok'],
+ ['7670477602733264136','tile construction','Tile cleaning after construction','On TikTok'],
  ['7710981774527974664','all','All your cleaning solutions','3,613 views'],
  ['7711697130276015367','all','Keeping the work going','3,645 views'],
  ['7710601321790835976','all','Carpets, laundry and sofas','574 views'],
  ['7712867312629599509','all','The feeling of a freshly cleaned space','745 views']
 ];
-const VF={sofa:'sofa',carpet:'carpet',shirt:'laundry',duvet:'laundry',bug:'fumigation',car:'car',build:'construction'};
+const VF={sofa:'sofa',carpet:'carpet',shirt:'laundry',duvet:'laundry',bug:'fumigation',car:'car',build:'construction',tile:'tile',home:'house'};
 document.getElementById('svc').innerHTML=S.map(s=>`<div class="card${s[3]?' hi':''}"><div class="ico">${svg(s[0])}</div><h3>${s[1]}</h3><p>${s[2]}</p>${VF[s[0]]?`<a class="watch" href="#videos" data-f="${VF[s[0]]}">&#9654; Watch videos</a>`:''}</div>`).join('');
 const fb=id=>id.startsWith('fb:');
 const tt=id=>fb(id)?'https://www.facebook.com/reel/'+id.slice(3)+'/':'https://www.tiktok.com/@easycleanersbomet/video/'+id;
 const player=id=>fb(id)?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(tt(id))+'&show_text=false':'https://www.tiktok.com/player/v1/'+id+'?music_info=0&description=0&rel=0';
 const reel=document.getElementById('reel');
-const F=[['all','All videos'],['sofa','Sofas'],['carpet','Carpets'],['laundry','Laundry & duvets'],['fumigation','Fumigation'],['car','Car interiors'],['construction','Post-construction']];
+const F=[['all','All videos'],['sofa','Sofas'],['carpet','Carpets'],['laundry','Laundry & duvets'],['house','House cleaning'],['tile','Tile stains'],['fumigation','Fumigation'],['car','Car interiors'],['construction','Post-construction']];
 const vf=document.getElementById('vf');
 let cur='all';
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;if(!b.querySelector('iframe')){const f=document.createElement('iframe');f.src=player(b.dataset.id);f.title='Video';f.allow='encrypted-media; fullscreen';f.loading='lazy';b.appendChild(f)}io.unobserve(b)}}),{root:null,rootMargin:'200px'}):null;
 const render=()=>{
   vf.innerHTML=F.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${f[0]===cur}">${f[1]}</button>`).join('');
-  const list=cur==='all'?V:V.filter(v=>v[1]===cur);
+  const list=cur==='all'?V:V.filter(v=>v[1].split(' ').includes(cur));
   reel.innerHTML=list.map(v=>`<article class="vid"><div class="vbox" data-id="${v[0]}"><a class="ph" href="${tt(v[0])}" target="_blank" rel="noopener"><span>&#9654;</span>Play on ${fb(v[0])?'Facebook':'TikTok'}</a></div><div class="vmeta"><b>${v[2]}</b><small>${v[3]}</small><a href="${tt(v[0])}" target="_blank" rel="noopener">Open on ${fb(v[0])?'Facebook':'TikTok'} &#8599;</a></div></article>`).join('');
   reel.scrollTo({left:0});
   if(io)reel.querySelectorAll('.vbox').forEach(b=>io.observe(b));
