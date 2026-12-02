@@ -308,7 +308,7 @@ footer .pill img{height:70px}
     <div class="vhead">
       <div>
         <h2>Watch us work</h2>
-        <p class="lead" style="margin-bottom:0">Real jobs from around Bomet, straight from our TikTok.</p>
+        <p class="lead" style="margin-bottom:0">Real jobs from around Bomet, straight from our TikTok and Facebook.</p>
       </div>
       <div class="stat"><div><b>1,780+</b><span>TikTok followers</span></div><div><b>18.8K</b><span>likes</span></div></div>
     </div>
@@ -372,32 +372,41 @@ const S=[
 ];
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#ffcf1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const V=[
- ['7627828191465491719','all','Cleaning services in Bomet and around','50.3K'],
- ['7712431965328117044','sofa','Sofa cleaning in Bomet','1,050'],
- ['7714621504012422420','sofa','Give your sofa a fresh look','141'],
- ['7714383184552545557','sofa','Fresh, spotless sofas for the festive season','151'],
- ['7711405098370419975','sofa','Sofa cleaning services','409'],
- ['7710947076972088594','carpet','Carpet deep cleaning','1,240'],
- ['7712500042036170004','carpet','Carpet cleaning','557'],
- ['7714296015418821908','laundry','Laundry with free pickup and delivery','576'],
- ['7710234579369610504','laundry','Express duvet cleaning','924'],
- ['7710601321790835976','all','Carpets, laundry and sofas','574'],
- ['7710981774527974664','all','All your cleaning solutions','3,613'],
- ['7712867312629599509','all','The feeling of a freshly cleaned space','745']
+ ['7627828191465491719','all','Cleaning services in Bomet and around','50.3K views'],
+ ['7668726868329254162','sofa','Sofas cleaned in a Bomet home','43.4K views'],
+ ['7712431965328117044','sofa','Sofa cleaning in Bomet','1,050 views'],
+ ['7714621504012422420','sofa','We come to you: sofa cleaning on site','141 views'],
+ ['7714383184552545557','sofa','Fresh, spotless sofas for the festive season','151 views'],
+ ['7711405098370419975','sofa','Sofa cleaning services','409 views'],
+ ['7710947076972088594','carpet','Carpet deep cleaning','1,240 views'],
+ ['7712500042036170004','carpet','Carpet cleaning','557 views'],
+ ['7712559624615922996','carpet','Carpet cleaning in Bomet','481 views'],
+ ['7711718428309982482','carpet','Getting pet hair out of carpets','325 views'],
+ ['7712753244572847381','laundry','Duvet cleaning with free pickup and delivery','4,808 views'],
+ ['7714296015418821908','laundry','Laundry with free pickup and delivery','576 views'],
+ ['7710234579369610504','laundry','Express duvet cleaning','924 views'],
+ ['7710984764064353544','fumigation','Fumigation and sofa cleaning','558 views'],
+ ['fb:1861859135231725','fumigation','Cleaning and fumigation in Bomet','On Facebook'],
+ ['fb:1457974969008128','car','Car seat cleaning','On Facebook'],
+ ['7710981774527974664','all','All your cleaning solutions','3,613 views'],
+ ['7711697130276015367','all','Keeping the work going','3,645 views'],
+ ['7710601321790835976','all','Carpets, laundry and sofas','574 views'],
+ ['7712867312629599509','all','The feeling of a freshly cleaned space','745 views']
 ];
-const VS={sofa:'7712431965328117044',carpet:'7710947076972088594',shirt:'7714296015418821908',duvet:'7710234579369610504'};
-const VF={sofa:'sofa',carpet:'carpet',shirt:'laundry',duvet:'laundry'};
+const VF={sofa:'sofa',carpet:'carpet',shirt:'laundry',duvet:'laundry',bug:'fumigation',car:'car'};
 document.getElementById('svc').innerHTML=S.map(s=>`<div class="card${s[3]?' hi':''}"><div class="ico">${svg(s[0])}</div><h3>${s[1]}</h3><p>${s[2]}</p>${VF[s[0]]?`<a class="watch" href="#videos" data-f="${VF[s[0]]}">&#9654; Watch videos</a>`:''}</div>`).join('');
-const tt=id=>'https://www.tiktok.com/@easycleanersbomet/video/'+id;
+const fb=id=>id.startsWith('fb:');
+const tt=id=>fb(id)?'https://www.facebook.com/reel/'+id.slice(3)+'/':'https://www.tiktok.com/@easycleanersbomet/video/'+id;
+const player=id=>fb(id)?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(tt(id))+'&show_text=false':'https://www.tiktok.com/player/v1/'+id+'?music_info=0&description=0&rel=0';
 const reel=document.getElementById('reel');
-const F=[['all','All videos'],['sofa','Sofas'],['carpet','Carpets'],['laundry','Laundry & duvets']];
+const F=[['all','All videos'],['sofa','Sofas'],['carpet','Carpets'],['laundry','Laundry & duvets'],['fumigation','Fumigation'],['car','Car interiors']];
 const vf=document.getElementById('vf');
 let cur='all';
-const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;if(!b.querySelector('iframe')){const f=document.createElement('iframe');f.src='https://www.tiktok.com/player/v1/'+b.dataset.id+'?music_info=0&description=0&rel=0';f.title='TikTok video';f.allow='encrypted-media; fullscreen';f.loading='lazy';b.appendChild(f)}io.unobserve(b)}}),{root:null,rootMargin:'200px'}):null;
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;if(!b.querySelector('iframe')){const f=document.createElement('iframe');f.src=player(b.dataset.id);f.title='Video';f.allow='encrypted-media; fullscreen';f.loading='lazy';b.appendChild(f)}io.unobserve(b)}}),{root:null,rootMargin:'200px'}):null;
 const render=()=>{
   vf.innerHTML=F.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${f[0]===cur}">${f[1]}</button>`).join('');
   const list=cur==='all'?V:V.filter(v=>v[1]===cur);
-  reel.innerHTML=list.map(v=>`<article class="vid"><div class="vbox" data-id="${v[0]}"><a class="ph" href="${tt(v[0])}" target="_blank" rel="noopener"><span>&#9654;</span>Play on TikTok</a></div><div class="vmeta"><b>${v[2]}</b><small>${v[3]} views</small><a href="${tt(v[0])}" target="_blank" rel="noopener">Open on TikTok &#8599;</a></div></article>`).join('');
+  reel.innerHTML=list.map(v=>`<article class="vid"><div class="vbox" data-id="${v[0]}"><a class="ph" href="${tt(v[0])}" target="_blank" rel="noopener"><span>&#9654;</span>Play on ${fb(v[0])?'Facebook':'TikTok'}</a></div><div class="vmeta"><b>${v[2]}</b><small>${v[3]}</small><a href="${tt(v[0])}" target="_blank" rel="noopener">Open on ${fb(v[0])?'Facebook':'TikTok'} &#8599;</a></div></article>`).join('');
   reel.scrollTo({left:0});
   if(io)reel.querySelectorAll('.vbox').forEach(b=>io.observe(b));
 };
