@@ -74,6 +74,9 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;border
 .ico{width:48px;height:48px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
 .ico svg{width:28px;height:28px}
 .card p{margin:0;color:var(--mute);font-size:16px}
+#svc .card{transition:transform .2s ease,box-shadow .2s ease}
+@media(hover:hover){#svc .card:hover,#svc .card:focus-within{transform:translateY(-6px) scale(1.02);box-shadow:0 14px 30px rgba(10,36,99,.18)}}
+@media(prefers-reduced-motion:reduce){#svc .card{transition:none}#svc .card:hover,#svc .card:focus-within{transform:none}}
 .card.hi{background:var(--yel);color:var(--navy)}
 .card.hi p{color:#2d3a63}
 .card.hi .ico{background:var(--navy)}
