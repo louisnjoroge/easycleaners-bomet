@@ -250,6 +250,27 @@ footer .pill img{height:70px}
 .pics figure+figure figcaption{background:var(--yel);color:var(--navy)}
 .pair p{margin:0;padding:12px 16px 16px;font-weight:700}
 .pair p span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+
+/* lightbox */
+.pair{cursor:zoom-in;transition:transform .2s ease,box-shadow .2s ease}
+.pair:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media(hover:hover){.pair:hover{transform:translateY(-4px);box-shadow:0 0 0 3px #8ab8ff,0 14px 30px rgba(10,36,99,.18)}}
+.zoom{float:right;font-size:14px;font-weight:700;color:var(--blue)}
+.lb{position:fixed;inset:0;z-index:100;background:#050e28;display:flex;flex-direction:column;padding:16px max(3vw,12px) 20px;color:#fff}
+.lb[hidden]{display:none}
+.lb-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.lb-top p{margin:0;font:600 22px "Baloo 2",sans-serif;flex:1}
+.lb-top span{color:#aebbe0;font-size:15px;white-space:nowrap}
+.lb-x{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;line-height:1;cursor:pointer;flex:none}
+.lb-pics{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+.lb-pics figure{margin:0;min-height:0;display:grid;gap:8px;justify-items:center}
+.lb-pics img{width:100%;height:auto;max-height:calc(100vh - 170px);object-fit:contain;display:block}
+.lb-pics figcaption{grid-row:1;font:800 15px "Nunito Sans",sans-serif;padding:4px 14px;border-radius:999px;background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.lb-pics figure+figure figcaption{background:var(--yel);color:var(--navy)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:var(--yel);color:var(--navy);font-size:34px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.lb-prev{left:10px}.lb-next{right:10px}
+@media(max-width:700px),(orientation:portrait){.lb{padding-bottom:84px}.lb-pics{grid-template-columns:1fr;align-content:center}.lb-pics img{max-height:calc((100vh - 250px)/2)}.lb-nav{top:auto;bottom:16px;transform:none}.lb-prev{left:calc(50% - 64px)}.lb-next{right:calc(50% - 64px)}}
+body.lb-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -456,6 +477,15 @@ footer .pill img{height:70px}
 </section>
 </main>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-t">
+  <div class="lb-top"><p id="lb-t"></p><span id="lb-n"></span><button type="button" class="lb-x" id="lb-x" aria-label="Close">&times;</button></div>
+  <div class="lb-pics">
+    <figure><figcaption>Before</figcaption><img id="lb-b" alt=""></figure>
+    <figure><figcaption>After</figcaption><img id="lb-a" alt=""></figure>
+  </div>
+  <button type="button" class="lb-nav lb-prev" id="lb-p" aria-label="Previous sofa">&#8249;</button>
+  <button type="button" class="lb-nav lb-next" id="lb-nx" aria-label="Next sofa">&#8250;</button>
+</div>
 <footer>
   <div class="wrap">
     <div><span class="pill" style="display:inline-block"><img src="logo.png" alt="EasyCleaners Bomet" width="160" height="80"></span><p style="margin:10px 0 0">Clean spaces, healthier living.</p></div>
@@ -617,7 +647,24 @@ const BA=[
  ['white','Cream corduroy sofa','Grime and dirt removed from light fabric'],
  ['grey','Recliner sofa with cup holders','Dusty, faded fabric restored to a clean, even grey']
 ];
-document.getElementById('bal').innerHTML=BA.map(b=>`<article class="pair"><div class="pics"><figure><img src="ba/${b[0]}-before.jpg" alt="${b[1]} before cleaning" width="960" height="720" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="ba/${b[0]}-after.jpg" alt="${b[1]} after cleaning" width="960" height="720" loading="lazy"><figcaption>After</figcaption></figure></div><p>${b[1]}<span>${b[2]}</span></p></article>`).join('');
+document.getElementById('bal').innerHTML=BA.map((b,i)=>`<article class="pair" tabindex="0" role="button" aria-label="View ${b[1]} before and after larger" data-i="${i}"><div class="pics"><figure><img src="ba/${b[0]}-before.jpg" alt="${b[1]} before cleaning" width="960" height="720" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="ba/${b[0]}-after.jpg" alt="${b[1]} after cleaning" width="960" height="720" loading="lazy"><figcaption>After</figcaption></figure></div><p><span class="zoom">Tap to enlarge</span>${b[1]}<span>${b[2]}</span></p></article>`).join('');
+const lb=document.getElementById('lb');let li=0,lastF=null;
+const show=i=>{li=(i+BA.length)%BA.length;const b=BA[li];
+  document.getElementById('lb-b').src=`ba/${b[0]}-before.jpg`;document.getElementById('lb-b').alt=`${b[1]} before cleaning`;
+  document.getElementById('lb-a').src=`ba/${b[0]}-after.jpg`;document.getElementById('lb-a').alt=`${b[1]} after cleaning`;
+  document.getElementById('lb-t').textContent=b[1];document.getElementById('lb-n').textContent=`${li+1} of ${BA.length}`};
+const openLb=i=>{lastF=document.activeElement;show(i);lb.hidden=false;document.body.classList.add('lb-open');document.getElementById('lb-x').focus()};
+const closeLb=()=>{lb.hidden=true;document.body.classList.remove('lb-open');lastF&&lastF.focus()};
+const bal=document.getElementById('bal');
+bal.addEventListener('click',e=>{const p=e.target.closest('.pair');if(p)openLb(+p.dataset.i)});
+bal.addEventListener('keydown',e=>{const p=e.target.closest('.pair');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openLb(+p.dataset.i)}});
+document.getElementById('lb-x').addEventListener('click',closeLb);
+document.getElementById('lb-p').addEventListener('click',()=>show(li-1));
+document.getElementById('lb-nx').addEventListener('click',()=>show(li+1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-pics'))closeLb()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')show(li+1);if(e.key==='ArrowLeft')show(li-1)});
+let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(li+(d<0?1:-1));sx=null});
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
