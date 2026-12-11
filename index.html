@@ -614,7 +614,8 @@ const BA=[
  ['brown','Heavily stained fabric sofa','Dark stains on the seat lifted out completely'],
  ['navy','Suede corner sofa','Dust, marks and white streaks cleaned off'],
  ['blue','Velvet three-seater','Dull, stained seat brought back to a rich blue'],
- ['white','Cream corduroy sofa','Grime and dirt removed from light fabric']
+ ['white','Cream corduroy sofa','Grime and dirt removed from light fabric'],
+ ['grey','Recliner sofa with cup holders','Dusty, faded fabric restored to a clean, even grey']
 ];
 document.getElementById('bal').innerHTML=BA.map(b=>`<article class="pair"><div class="pics"><figure><img src="ba/${b[0]}-before.jpg" alt="${b[1]} before cleaning" width="960" height="720" loading="lazy"><figcaption>Before</figcaption></figure><figure><img src="ba/${b[0]}-after.jpg" alt="${b[1]} after cleaning" width="960" height="720" loading="lazy"><figcaption>After</figcaption></figure></div><p>${b[1]}<span>${b[2]}</span></p></article>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
