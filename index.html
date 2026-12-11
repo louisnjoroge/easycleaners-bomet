@@ -376,6 +376,9 @@ body.lb-open{overflow:hidden}
         <tr><td>Duvet washing</td><td>KSh 400–700 per duvet</td></tr>
         <tr><td>Fabric sofa cleaning</td><td>KSh 500 per seat</td></tr>
         <tr><td>Carpet cleaning</td><td>KSh 20 per sq ft</td></tr>
+        <tr><td>Mattress 4×6</td><td>KSh 2,000</td></tr>
+        <tr><td>Mattress 5×6</td><td>KSh 2,500</td></tr>
+        <tr><td>Mattress 6×6</td><td>KSh 3,500</td></tr>
       </tbody></table>
       <p class="note2">Duvet price depends on size and weight. We confirm the final price with you before we start.</p>
     </div>
@@ -384,6 +387,9 @@ body.lb-open{overflow:hidden}
       <div class="crow"><label for="c-sofa">Sofa seats</label><div class="step"><button type="button" data-s="c-sofa" data-d="-1" aria-label="Fewer sofa seats">−</button><input id="c-sofa" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-s="c-sofa" data-d="1" aria-label="More sofa seats">+</button></div></div>
       <div class="crow"><label for="c-kg">Laundry (kg)</label><div class="step"><button type="button" data-s="c-kg" data-d="-1" aria-label="Less laundry">−</button><input id="c-kg" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-s="c-kg" data-d="1" aria-label="More laundry">+</button></div></div>
       <div class="crow"><label for="c-duv">Duvets</label><div class="step"><button type="button" data-s="c-duv" data-d="-1" aria-label="Fewer duvets">−</button><input id="c-duv" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-s="c-duv" data-d="1" aria-label="More duvets">+</button></div></div>
+      <div class="crow"><label for="c-m4">Mattress 4×6</label><div class="step"><button type="button" data-s="c-m4" data-d="-1" aria-label="Fewer 4 by 6 mattresses">−</button><input id="c-m4" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-s="c-m4" data-d="1" aria-label="More 4 by 6 mattresses">+</button></div></div>
+      <div class="crow"><label for="c-m5">Mattress 5×6</label><div class="step"><button type="button" data-s="c-m5" data-d="-1" aria-label="Fewer 5 by 6 mattresses">−</button><input id="c-m5" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-s="c-m5" data-d="1" aria-label="More 5 by 6 mattresses">+</button></div></div>
+      <div class="crow"><label for="c-m6">Mattress 6×6</label><div class="step"><button type="button" data-s="c-m6" data-d="-1" aria-label="Fewer 6 by 6 mattresses">−</button><input id="c-m6" type="number" inputmode="numeric" min="0" value="0"><button type="button" data-s="c-m6" data-d="1" aria-label="More 6 by 6 mattresses">+</button></div></div>
       <div class="crow"><label for="c-sqft">Carpet (sq ft)</label><div class="step wide"><input id="c-sqft" type="number" inputmode="numeric" min="0" value="0"></div></div>
       <div class="sizes" aria-label="Common carpet sizes"><span>Common sizes:</span><button type="button" data-sq="40">5×8 ft</button><button type="button" data-sq="54">6×9 ft</button><button type="button" data-sq="80">8×10 ft</button><button type="button" data-sq="120">10×12 ft</button></div>
       <div class="total"><span>Estimated total</span><b id="c-total">KSh 0</b></div>
@@ -517,7 +523,7 @@ const S=[
  ['duvet','Duvet washing','Big, heavy duvets and blankets cleaned and returned fresh.',1,'KSh 400–700 per duvet'],
  ['sofa','Sofa & couch cleaning','Deep shampoo and extraction for fabric sofas of any size.',0,'KSh 500 per seat'],
  ['carpet','Carpet cleaning','On-site deep cleaning that lifts stains and dust from rugs and carpets.',0,'KSh 20 per sq ft'],
- ['bed','Mattress cleaning','Removes dust mites, stains and odours for healthier sleep.'],
+ ['bed','Mattress cleaning','Removes dust mites, stains and odours for healthier sleep.',0,'From KSh 2,000'],
  ['home','House cleaning','Regular, deep or move-in / move-out cleaning for your home.'],
  ['office','Office cleaning','Tidy, hygienic workspaces for shops, offices and institutions.'],
  ['build','Post-construction cleaning','Dust, paint and cement removal so a new build is ready to use.'],
@@ -599,7 +605,7 @@ const Q=[
  ['Where do you offer free pickup and delivery?','Laundry and duvet pickup and delivery is free within our area around Bomet. Send us your location on WhatsApp and we will confirm.'],
  ['How soon can you come?','Message us with the job and your location and we will give you the earliest slot. During busy seasons like December, booking a few days ahead helps.'],
  ['How long should we stay out after fumigation?','It depends on the treatment. We will tell you exactly how long to keep the space closed and when it is safe to return.'],
- ['How much does it cost?','Laundry is KSh 100 per kg, duvets KSh 400–700 each, fabric sofas KSh 500 per seat and carpets KSh 20 per square foot. Other services are quoted on WhatsApp. Use the estimator in the Prices section for a quick total.'],
+ ['How much does it cost?','Laundry is KSh 100 per kg, duvets KSh 400–700 each, fabric sofas KSh 500 per seat and carpets KSh 20 per square foot. Mattresses are KSh 2,000 (4×6), KSh 2,500 (5×6) or KSh 3,500 (6×6). Other services are quoted on WhatsApp. Use the estimator in the Prices section for a quick total.'],
  ['How do I pay?','Pay by M-Pesa to 0720 853498, or in cash. We confirm the price with you before we start.']
 ];
 document.getElementById('faql').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
@@ -620,14 +626,17 @@ const ci=id=>Math.max(0,Math.floor(+document.getElementById(id).value||0));
 const ks=n=>'KSh '+n.toLocaleString('en-KE');
 const csend=document.getElementById('c-send');
 const calc=()=>{
-  const sofa=ci('c-sofa'),kg=ci('c-kg'),duv=ci('c-duv'),sq=ci('c-sqft');
-  const base=sofa*500+kg*100+sq*20,lo=base+duv*400,hi=base+duv*700;
+  const sofa=ci('c-sofa'),kg=ci('c-kg'),duv=ci('c-duv'),sq=ci('c-sqft'),m4=ci('c-m4'),m5=ci('c-m5'),m6=ci('c-m6');
+  const base=sofa*500+kg*100+sq*20+m4*2000+m5*2500+m6*3500,lo=base+duv*400,hi=base+duv*700;
   const t=lo===hi?ks(lo):ks(lo)+'–'+hi.toLocaleString('en-KE');
   document.getElementById('c-total').textContent=t;
   const items=[];
   if(sofa)items.push(`Sofa: ${sofa} seat${sofa>1?'s':''}`);
   if(kg)items.push(`Laundry: ${kg} kg`);
   if(duv)items.push(`Duvets: ${duv}`);
+  if(m4)items.push(`Mattress 4x6: ${m4}`);
+  if(m5)items.push(`Mattress 5x6: ${m5}`);
+  if(m6)items.push(`Mattress 6x6: ${m6}`);
   if(sq)items.push(`Carpet: ${sq} sq ft`);
   const m=items.length?`Hello EasyCleaners Bomet, I'd like to book:\n${items.join('\n')}\nSite estimate: ${t}`:"Hello EasyCleaners Bomet, I'd like a quote.";
   csend.href='https://wa.me/254720853498?text='+encodeURIComponent(m);
